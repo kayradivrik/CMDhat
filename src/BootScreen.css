@@ -1,0 +1,69 @@
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  z-index: 99999;
+  user-select: none;
+}
+
+/* ── Logo ─────────────────────────────────────────── */
+.boot-logo {
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.2));
+}
+
+/* ── Dot Spinner ──────────────────────────────────── */
+.boot-dots {
+  display: flex;
+  gap: 10px;
+}
+
+.boot-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.2;
+  animation: bootDotPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes bootDotPulse {
+  0%, 100% { opacity: 0.15; transform: scale(0.75); }
+  50%       { opacity: 1;    transform: scale(1); }
+}
+
+/* ── Progress Bar ─────────────────────────────────── */
+.boot-progress-track {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.boot-progress-fill {
+  height: 100%;
+  background: white;
+  border-radius: 2px;
+}
+
+/* ── Brand ────────────────────────────────────────── */
+.boot-brand {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 11px;
+  color: white;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}

@@ -1,0 +1,144 @@
+/* ─── Context Menu ──────────────────────────────────── */
+.context-menu {
+  position: fixed;
+  background: rgba(22, 22, 22, 0.88);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 5px;
+  min-width: 210px;
+  box-shadow:
+    0 16px 40px rgba(0,0,0,0.6),
+    0 0 0 1px rgba(255,255,255,0.04);
+  z-index: 10000;
+  color: white;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.context-menu-item {
+  padding: 9px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.85);
+  transition: background 0.12s;
+}
+.context-menu-item:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.context-menu-separator {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 4px 0;
+}
+
+/* ─── Dialog Overlay ────────────────────────────────── */
+.custom-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+}
+
+/* ─── Generic Dialog ────────────────────────────────── */
+.custom-dialog {
+  background: #181818;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  width: 360px;
+  padding: 22px 22px 18px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: white;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.custom-dialog h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.custom-dialog input {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  color: white;
+  outline: none;
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+.custom-dialog input:focus { border-color: #0078D7; }
+
+.custom-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.custom-dialog-actions button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.custom-dialog-actions button:hover  { opacity: 0.88; }
+.custom-dialog-actions button:active { transform: scale(0.97); }
+
+.btn-primary   { background: #0078D7; color: #fff; }
+.btn-secondary { background: rgba(255,255,255,0.1); color: #fff; }
+
+/* ─── Wallpaper Grid Dialog ─────────────────────────── */
+.wallpaper-dialog {
+  width: 480px;
+}
+
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.wallpaper-thumb {
+  aspect-ratio: 16/10;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  padding: 5px;
+  border: 2px solid transparent;
+  transition: border-color 0.15s, transform 0.15s;
+  overflow: hidden;
+}
+.wallpaper-thumb:hover {
+  transform: scale(1.04);
+  border-color: rgba(255,255,255,0.4);
+}
+.wallpaper-thumb.selected {
+  border-color: #0078D7;
+  box-shadow: 0 0 0 3px rgba(0,120,215,0.3);
+}
+.wallpaper-thumb span {
+  font-size: 9px;
+  background: rgba(0,0,0,0.55);
+  padding: 2px 5px;
+  border-radius: 3px;
+  color: #eee;
+  white-space: nowrap;
+}
